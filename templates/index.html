@@ -11,9 +11,25 @@
         User Management Web Application
     </h1>
    <form method="POST" action="/">
-    <input type="text" name="name" placeholder="Enter name">
-    <input type="email" name="email" placeholder="Enter email">
+    <input type="text" name="name" placeholder="Enter name" required>
+    <input type="email" name="email" placeholder="Enter email" required>
     <button type="submit">Add User</button>
-</form>
+    </form>
+    
+    <table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+    </tr>
+    {% for user in people %}
+    <tr>
+        <td>{{ user[0] }}</td>
+        <td>{{ user[1] }}</td>
+        <td>{{ user[2] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+    </table>
 </body>
 </html>

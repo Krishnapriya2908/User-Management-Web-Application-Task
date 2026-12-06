@@ -15,8 +15,8 @@ def home():
         return redirect("/")
     conn=sqlite3.connect("database.db")
     users=conn.execute("SELECT * FROM Users").fetchall()
-    
-    return render_template("index.html")
+    conn.close()
+    return render_template("index.html", people=users )
 
 if __name__ == "__main__":
     app.run(debug=True)
