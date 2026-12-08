@@ -21,12 +21,14 @@
         <th>ID</th>
         <th>Name</th>
         <th>Email</th>
+        <th>Action</th>
     </tr>
     {% for user in people %}
     <tr>
         <td>{{ user[0] }}</td>
         <td>{{ user[1] }}</td>
         <td>{{ user[2] }}</td>
+        <td><a href="/delete/{{ user[0] }}">Delete</a></td>
     </tr>
     {% endfor %}
 </table>

@@ -18,5 +18,13 @@ def home():
     conn.close()
     return render_template("index.html", people=users )
 
+@app.route("/delete/<int:user_id>")
+def delete(user_id):
+   conn=sqlite3.connect("Database.db")
+   conn.execute("DELETE FROM USERS WHERE id=?",(user_id,))
+   conn.commit()
+   conn.close()
+   return redirect('/')
+
 if __name__ == "__main__":
     app.run(debug=True)
